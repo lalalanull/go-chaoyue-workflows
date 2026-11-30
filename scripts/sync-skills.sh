@@ -11,9 +11,13 @@ copy() {
     fi
 }
 
-root=go-chaoyue-workflows
+root=chaoyue-run
 for stage in setup clarify spec plan implement retro status resume perspectives; do
-    skill=go-chaoyue-$stage
+    skill=chaoyue-$stage
+    case $stage in
+        implement) skill=chaoyue-dev ;;
+        perspectives) skill=chaoyue-views ;;
+    esac
     copy "${1-}" "$root/references/record.md" "$skill/references/record.md"
     for template in workflow tasks; do
         copy "${1-}" "$root/templates/$template.md" "$skill/templates/$template.md"
@@ -21,7 +25,7 @@ for stage in setup clarify spec plan implement retro status resume perspectives;
     case $stage in
         status|resume|perspectives) continue ;;
     esac
-    for target in "$root" go-chaoyue-resume; do
+    for target in "$root" chaoyue-resume; do
         out="$target/references/stages/$stage.md"
         if [ "${1-}" = --check ]; then
             sed 's|(references/record.md)|(../record.md)|g' "$skill/SKILL.md" | diff -u "$out" -
