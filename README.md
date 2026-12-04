@@ -87,6 +87,14 @@ npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-debug chao
 
 确定要改什么后，可以用 `chaoyue-clarify` 问清范围。跨模块修改共享接口、数据或状态归属时，`chaoyue-plan` 会写清边界、受影响的调用方和验证方法；实施高风险改动时，`chaoyue-dev` 的独立验证者会额外检查一项容易漏掉的回归。
 
+## 可选：测试自己写的 Skill
+
+想检查某个 Skill 时，安装 [`chaoyue-skill-test`](skills/chaoyue-skill-test/SKILL.md)。先给几道真实问题，不必预先知道标准答案；看过实际输出后，再指出哪里有用、不对、缺失或多余。确认的问题会整理成可重跑的回归案例。它只在你点名时运行，默认不改被测 Skill。
+
+```text
+/chaoyue-skill-test 帮我看看 chaoyue-clarify 的效果。我会给你几个真实问题。
+```
+
 ## 可选：多视角对话
 
 卡在范围或方案取舍时，可以先暂停当前阶段，调用独立的 `chaoyue-views`。它不是第七步，不召集评审也能走完流程。
@@ -109,6 +117,6 @@ npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-debug chao
 
 ## 验收
 
-[`tests/acceptance.md`](tests/acceptance.md) 包含续跑、失败暂停、需求访谈、可选诊断入口和高风险改动的手动试跑。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
+[`tests/acceptance.md`](tests/acceptance.md) 包含续跑、失败暂停、需求访谈、诊断与 Skill 测试入口、高风险改动的手动试跑。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
 
 维护：修改独立阶段的 `SKILL.md` 或总入口的记录规则和模板后，运行 `sh scripts/sync-skills.sh`，同步各包内的副本；`sh scripts/sync-skills.sh --check` 检查副本是否一致。使用 skill 不需要运行脚本。
