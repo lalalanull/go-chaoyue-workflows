@@ -21,6 +21,15 @@
 npx skills add lalalanull/go-chaoyue-workflows
 ```
 
+没看到新增的 skill 时，先列出 GitHub 上可安装的名称，再按名称安装：
+
+```sh
+npx skills@latest add lalalanull/go-chaoyue-workflows --list
+npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-ambitious chaoyue-how chaoyue-why
+```
+
+要在所有项目使用，安装时加 `-g`。只想给某个工具安装，可以加 `-a opencode`，或换成实际使用的工具。`--list` 只列出远端可安装的 skill。用 `npx skills list` 查看当前项目已安装的 skill，用 `npx skills list -g` 查看全局安装。
+
 ## 第一次用
 
 在实际项目目录打开会话。下面是支持斜杠调用 skill 的工具（如 Claude Code）的写法。Codex 用 `$chaoyue-setup`；OpenCode 不把所有 skill 自动注册为 `/` 命令，可点名要求加载 `chaoyue-setup`。其他阶段同理。
@@ -56,6 +65,19 @@ npx skills add lalalanull/go-chaoyue-workflows
 
 `chaoyue-status`（只读检查）和 `chaoyue-resume`（从磁盘续跑）也可独立安装。
 
+## 可选：改旧代码前先查清楚
+
+接手现有功能，先用 [`chaoyue-how`](skills/chaoyue-how/SKILL.md) 查它**现在怎么工作**。遇到看不懂的设计取舍，再用 [`chaoyue-why`](skills/chaoyue-why/SKILL.md) 查它**当初为什么这么做**，以及原来的约束是否还在。
+
+```text
+/chaoyue-how scripts/sync-skills.sh --check 怎么发现阶段说明的副本不同步？
+/chaoyue-why 为什么需求澄清会继续追问没有现成资料的项目？
+```
+
+这两个入口受 Poteto 的 `how` 和 `why` 启发，可以单独安装，不需要 MCP 或子代理。它们只读，不改项目文件，不属于六步流程。准备动手时，先选定要改的问题，再用 `chaoyue-clarify` 继续。
+
+`chaoyue-ambitious`、`chaoyue-how` 和 `chaoyue-why` 都需要主动调用。在 OpenCode 中可以点名说「用 `chaoyue-how` 解释这段代码」。
+
 ## 可选：多视角对话
 
 卡在范围或方案取舍时，可以先暂停当前阶段，调用独立的 `chaoyue-views`。它不是第七步，不召集评审也能走完流程。
@@ -78,6 +100,6 @@ npx skills add lalalanull/go-chaoyue-workflows
 
 ## 验收
 
-[`tests/acceptance.md`](tests/acceptance.md) 包含从磁盘续跑、验收失败时暂停、空白项目需求访谈，以及提高目标后停在确认的手动试跑。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
+[`tests/acceptance.md`](tests/acceptance.md) 包含从磁盘续跑、验收失败时暂停、空白项目访谈、提高目标后先确认，以及只读走读代码和追查设计理由的手动试跑。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
 
 维护：修改独立阶段的 `SKILL.md` 或总入口的记录规则和模板后，运行 `sh scripts/sync-skills.sh`，同步各包内的副本；`sh scripts/sync-skills.sh --check` 检查副本是否一致。使用 skill 不需要运行脚本。
