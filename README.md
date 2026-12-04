@@ -29,6 +29,12 @@
 | [`chaoyue-ambitious`](skills/chaoyue-ambitious/SKILL.md) | 重新审视目标，提出可选择的方向，并交给需求澄清继续处理。 |
 | [`chaoyue-views`](skills/chaoyue-views/SKILL.md) | 用多个视角讨论方案，供你判断取舍。 |
 
+### 数据查询能力开发
+
+| Skill | 用途 |
+| --- | --- |
+| [`chaoyue-text-sql`](skills/chaoyue-text-sql/SKILL.md) | 开发或评审自然语言查询能力：在受控查询和受限 SQL 生成之间选型，并按业务口径、安全边界和实际结果验收。 |
+
 ## 安装
 
 使用 [Skills CLI](https://github.com/vercel-labs/skills) 安装全部入口：
@@ -56,6 +62,7 @@ npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-debug chao
 /chaoyue-debug 导出的 CSV 偶尔为空，先定位原因，不改代码。
 /chaoyue-impact 如果把订单编号列改名，哪些使用方会受影响？
 /chaoyue-skill-test 帮我看看 chaoyue-clarify 的效果。我会给你几个真实问题。
+按 chaoyue-text-sql 的规范，为这个项目增加自然语言查询已发布业务指标的能力。
 ```
 
 Codex 可用 `$chaoyue-debug` 这类调用方式。OpenCode 会按其 Skills 机制加载入口，不一定把每个 Skill 注册为 `/` 命令。其他宿主的调用方式请以工具文档为准。
