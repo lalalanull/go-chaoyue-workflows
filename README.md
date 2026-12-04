@@ -21,11 +21,11 @@
 npx skills add lalalanull/go-chaoyue-workflows
 ```
 
-没看到新增的 skill 时，先列出 GitHub 上可安装的名称，再按名称安装：
+只想装其中几个 skill，或安装时没看到新增的入口，可以先列出 GitHub 上可安装的名称，再按名称安装。例如，只安装故障诊断和改动影响分析：
 
 ```sh
 npx skills@latest add lalalanull/go-chaoyue-workflows --list
-npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-ambitious chaoyue-how chaoyue-why
+npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-debug chaoyue-impact
 ```
 
 要在所有项目使用，安装时加 `-g`。只想给某个工具安装，可以加 `-a opencode`，或换成实际使用的工具。`--list` 只列出远端可安装的 skill。用 `npx skills list` 查看当前项目已安装的 skill，用 `npx skills list -g` 查看全局安装。
@@ -67,16 +67,25 @@ npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-ambitious 
 
 ## 可选：改旧代码前先查清楚
 
-接手现有功能，先用 [`chaoyue-how`](skills/chaoyue-how/SKILL.md) 查它**现在怎么工作**。遇到看不懂的设计取舍，再用 [`chaoyue-why`](skills/chaoyue-why/SKILL.md) 查它**当初为什么这么做**，以及原来的约束是否还在。
+按眼前的问题选一个入口，不用四个都跑：
+
+| 要回答的问题 | 入口 |
+| --- | --- |
+| 这段代码现在怎么工作？ | [`chaoyue-how`](skills/chaoyue-how/SKILL.md) 沿入口追到结果。 |
+| 当初为什么这么做？ | [`chaoyue-why`](skills/chaoyue-why/SKILL.md) 查设计记录和 Git 历史。 |
+| 这次失败是怎么发生的？ | [`chaoyue-debug`](skills/chaoyue-debug/SKILL.md) 先复现，再用证据定位原因。 |
+| 改这里会影响谁？ | [`chaoyue-impact`](skills/chaoyue-impact/SKILL.md) 查调用方，并验证最关键的兼容性假设。 |
 
 ```text
 /chaoyue-how scripts/sync-skills.sh --check 怎么发现阶段说明的副本不同步？
 /chaoyue-why 为什么需求澄清会继续追问没有现成资料的项目？
+/chaoyue-debug 导出的 CSV 偶尔为空，先定位原因，不改代码。
+/chaoyue-impact 如果把 CSV 的订单编号列改名，哪些使用方可能受影响？
 ```
 
-这两个入口受 Poteto 的 `how` 和 `why` 启发，可以单独安装，不需要 MCP 或子代理。它们只读，不改项目文件，不属于六步流程。准备动手时，先选定要改的问题，再用 `chaoyue-clarify` 继续。
+这四个入口受 Poteto 的工作方法启发，可以单独安装，不需要 MCP 或子代理。它们只在你点名时运行，不修改项目文件，也不自动开始实施。在 OpenCode 中可以说「用 `chaoyue-debug` 先定位这次失败」。
 
-`chaoyue-ambitious`、`chaoyue-how` 和 `chaoyue-why` 都需要主动调用。在 OpenCode 中可以点名说「用 `chaoyue-how` 解释这段代码」。
+确定要改什么后，可以用 `chaoyue-clarify` 问清范围。跨模块修改共享接口、数据或状态归属时，`chaoyue-plan` 会写清边界、受影响的调用方和验证方法；实施高风险改动时，`chaoyue-dev` 的独立验证者会额外检查一项容易漏掉的回归。
 
 ## 可选：多视角对话
 
@@ -100,6 +109,6 @@ npx skills@latest add lalalanull/go-chaoyue-workflows --skill chaoyue-ambitious 
 
 ## 验收
 
-[`tests/acceptance.md`](tests/acceptance.md) 包含从磁盘续跑、验收失败时暂停、空白项目访谈、提高目标后先确认，以及只读走读代码和追查设计理由的手动试跑。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
+[`tests/acceptance.md`](tests/acceptance.md) 包含续跑、失败暂停、需求访谈、可选诊断入口和高风险改动的手动试跑。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
 
 维护：修改独立阶段的 `SKILL.md` 或总入口的记录规则和模板后，运行 `sh scripts/sync-skills.sh`，同步各包内的副本；`sh scripts/sync-skills.sh --check` 检查副本是否一致。使用 skill 不需要运行脚本。
