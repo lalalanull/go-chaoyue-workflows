@@ -66,8 +66,18 @@ npx skills add lalalanull/go-chaoyue-workflows
 
 可以选择乔布斯、马斯克、芒格、贝索斯、新手视角，或混评。每个视角聚焦不同问题，混评会把实质分歧摆出来，给一个可验证的下一步。受公开材料启发的模拟，不代表人物本人；默认只讨论，不改规格或代码，决定仍由你确认。设计参考 [女娲 · nuwa-skill](https://github.com/alchaincyf/nuwa-skill)，不需要额外安装它。
 
+## 可选：提高目标
+
+如果手上已有一个任务，但想先判断它能不能解决更重要的问题，可以主动调用 [`chaoyue-ambitious`](skills/chaoyue-ambitious/SKILL.md)。它给出更高目标、候选方案和一条可交给 `clarify` 的提示词，不写项目文件，也不实施。不需要额外安装上游 skill。
+
+```text
+/chaoyue-ambitious 让运营同事能导出 CSV。这项工作真正需要解决什么问题？
+```
+
+候选方案改变原范围时，先决定是否采纳。选定后，可以回复「采纳这个方向，用 `chaoyue-clarify` 继续问清需求」，再按原流程确认规格、拆任务和授权实施。它不是 `chaoyue-run` 的第七步。
+
 ## 验收
 
-`tests/acceptance.md` 有两条手动试跑：新会话只靠项目记录续跑，以及验收失败时不启动依赖任务。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
+[`tests/acceptance.md`](tests/acceptance.md) 包含从磁盘续跑、验收失败时暂停、空白项目需求访谈，以及提高目标后停在确认的手动试跑。斜杠入口和子代理行为取决于宿主，不能用文件结构检查替代宿主试跑。
 
 维护：修改独立阶段的 `SKILL.md` 或总入口的记录规则和模板后，运行 `sh scripts/sync-skills.sh`，同步各包内的副本；`sh scripts/sync-skills.sh --check` 检查副本是否一致。使用 skill 不需要运行脚本。
